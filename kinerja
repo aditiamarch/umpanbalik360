@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Penilaian Kinerja (e-SKP Hybrid)</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Konfigurasi Font Inter -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        .tab-button {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+
+    <div id="app" class="max-w-4xl mx-auto bg-white rounded-xl shadow-2xl p-6 md:p-10">
+        <!-- Header Aplikasi -->
+        <header class="mb-8 border-b pb-4">
+            <h1 class="text-3xl font-extrabold text-blue-800">Sistem Penilaian Kinerja Hybrid</h1>
+            <p class="text-gray-500 mt-1 text-lg">Berdasarkan Dimensi Output dan Pengembangan (Mengintegrasikan Umpan Balik 360 Derajat)</p>
+            <div class="mt-3 text-sm flex items-center space-x-2 text-gray-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-500" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
+                </svg>
+                <span>**Nama Pegawai:** Budi Santoso (NIP: 198001012005011001)</span>
+            </div>
+        </header>
+
+        <!-- Tab Navigasi -->
+        <div class="flex border-b border-gray-200 mb-6">
+            <button id="tab-output" class="tab-button px-4 py-2 text-sm font-semibold border-b-2 border-blue-500 text-blue-600 hover:text-blue-700" data-tab="output">
+                1. Penilaian Output/Outcome
+            </button>
+            <button id="tab-growth" class="tab-button px-4 py-2 text-sm font-medium text-gray-500 border-b-2 border-transparent hover:border-gray-300 hover:text-gray-700 ml-4" data-tab="growth">
+                2. Penilaian Pengembangan (360)
+            </button>
+        </div>
+
+        <!-- Konten Tab Output/Outcome -->
+        <div id="content-output" class="tab-content">
+            <h2 class="text-xl font-bold text-gray-700 mb-4">Form Pengisian Sasaran Kinerja (Output/Outcome)</h2>
+            <div id="kegiatan-list" class="space-y-6">
+                <!-- Kegiatan 1: Core Business - Membuat system umpan balik kinerja 360 -->
+                <div class="p-5 border border-gray-200 rounded-lg shadow-sm bg-gray-50">
+                    <h3 class="text-lg font-semibold text-blue-800">Fungsi Utama Organisasi - Core 2</h3>
+                    <p class="text-md font-medium text-gray-800 mt-1">Membuat system umpan balik kinerja 360</p>
+                    
+                    <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Output/Deliverables</label>
+                            <input type="text" value="Dokumen S.O.P Umpan Balik 360" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 bg-white border" readonly>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Indikator Kemajuan (Completion-based)</label>
+                            <div class="flex mt-1">
+                                <input type="number" id="progress1" value="75" min="0" max="100" class="w-20 rounded-l-md border-gray-300 shadow-sm p-2 border text-right">
+                                <span class="inline-flex items-center px-3 rounded-r-md border border-l-0 border-gray-300 bg-gray-50 text-gray-500 sm:text-sm">%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <label for="review1" class="block text-sm font-medium text-gray-700">Catatan Review Semester (diisi Pegawai)</label>
+                        <textarea id="review1" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border focus:ring-blue-500 focus:border-blue-500" placeholder="Jelaskan kemajuan dan tantangan yang dihadapi..."></textarea>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-gray-200">
+                        <h4 class="text-sm font-semibold text-gray-600">Status & Persetujuan Penilai</h4>
+                        <p id="approval-status1" class="mt-1 text-sm font-medium text-yellow-600">Menunggu Persetujuan Penilai</p>
+                    </div>
+                </div>
+
+                <!-- Kegiatan 2: Menciptakan Peluang/Inovasi -->
+                 <div class="p-5 border border-gray-200 rounded-lg shadow-sm bg-gray-50">
+                    <h3 class="text-lg font-semibold text-blue-800">Menciptakan Peluang/Inovasi</h3>
+                    <p class="text-md font-medium text-gray-800 mt-1">Mengidentifikasi 3 potensi implementasi AI untuk efisiensi birokrasi</p>
+                    
+                    <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Output/Deliverables</label>
+                            <input type="text" value="Laporan Analisis Potensi AI" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 bg-white border" readonly>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Indikator Kemajuan (Completion-based)</label>
+                            <div class="flex mt-1">
+                                <input type="number" id="progress2" value="100" min="0" max="100" class="w-20 rounded-l-md border-gray-300 shadow-sm p-2 border text-right">
+                                <span class="inline-flex items-center px-3 rounded-r-md border border-l-0 border-gray-300 bg-gray-50 text-gray-500 sm:text-sm">%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <label for="review2" class="block text-sm font-medium text-gray-700">Catatan Review Semester (diisi Pegawai)</label>
+                        <textarea id="review2" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border focus:ring-blue-500 focus:border-blue-500" placeholder="Jelaskan kemajuan dan tantangan yang dihadapi..."></textarea>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-gray-200">
+                        <h4 class="text-sm font-semibold text-gray-600">Status & Persetujuan Penilai</h4>
+                        <p id="approval-status2" class="mt-1 text-sm font-medium text-green-600">Disetujui Penilai (15 Okt 2025)</p>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="saveProgress()" class="mt-8 w-full sm:w-auto px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-lg hover:bg-blue-700 transition duration-300">
+                Simpan Kemajuan Kinerja
+            </button>
+        </div>
+
+        <!-- Konten Tab Pengembangan/Growth (360 Feedback) -->
+        <div id="content-growth" class="tab-content hidden">
+            <h2 class="text-xl font-bold text-gray-700 mb-4">Dimensi Pengembangan & Umpan Balik 360 Derajat</h2>
+            <p class="text-gray-500 mb-6">Penilaian ini diisi mandiri dengan evaluasi dari Penilai, Rekan Kerja, dan Bawahan di akhir periode.</p>
+
+            <form id="growth-form" class="space-y-6">
+                <!-- Dimensi 1: Kerja Tim dan Kepemimpinan -->
+                <div class="p-5 border border-gray-200 rounded-lg shadow-md">
+                    <h3 class="text-lg font-semibold text-gray-800">1. Kerja Tim dan Kepemimpinan</h3>
+                    <p class="text-sm text-gray-600 mt-1 mb-3">Tugas & Tatakelola Tim, Pelibatan Stakeholders.</p>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Pencapaian (Diisi Mandiri: Terpenuhi/Tidak Terpenuhi)</label>
+                        <div class="flex space-x-4">
+                            <label class="inline-flex items-center">
+                                <input type="radio" name="growth1_status" value="terpenuhi" class="form-radio h-4 w-4 text-green-600" checked>
+                                <span class="ml-2 text-sm text-gray-700">Terpenuhi</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="radio" name="growth1_status" value="tidak terpenuhi" class="form-radio h-4 w-4 text-red-600">
+                                <span class="ml-2 text-sm text-gray-700">Tidak Terpenuhi</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="growth1_notes" class="block text-sm font-medium text-gray-700">Catatan Mandiri (Refleksi Kinerja)</label>
+                        <textarea id="growth1_notes" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border focus:ring-blue-500 focus:border-blue-500" placeholder="Deskripsikan bukti konkret yang menunjukkan kepemimpinan dan kerja tim Anda..."></textarea>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-gray-100">
+                         <h4 class="text-sm font-bold text-blue-800">Umpan Balik (Contoh Hasil 360 Review)</h4>
+                         <ul class="list-disc list-inside text-sm text-gray-700 mt-2 space-y-1 bg-blue-50 p-3 rounded-lg">
+                            <li>**Penilai (PPK):** "Sangat baik dalam mengelola konflik internal tim."</li>
+                            <li>**Rekan Kerja:** "Perlu lebih proaktif dalam memfasilitasi pelibatan stakeholder eksternal."</li>
+                         </ul>
+                    </div>
+                </div>
+
+                <!-- Dimensi 2: Komunikasi dan Pemikiran (Thought Leadership) -->
+                <div class="p-5 border border-gray-200 rounded-lg shadow-md">
+                    <h3 class="text-lg font-semibold text-gray-800">2. Komunikasi dan Pemikiran (Thought Leadership)</h3>
+                    <p class="text-sm text-gray-600 mt-1 mb-3">Membuat peluang, Komunikasi, Pemikiran.</p>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Pencapaian (Diisi Mandiri: Terpenuhi/Tidak Terpenuhi)</label>
+                        <div class="flex space-x-4">
+                            <label class="inline-flex items-center">
+                                <input type="radio" name="growth2_status" value="terpenuhi" class="form-radio h-4 w-4 text-green-600">
+                                <span class="ml-2 text-sm text-gray-700">Terpenuhi</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="radio" name="growth2_status" value="tidak terpenuhi" class="form-radio h-4 w-4 text-red-600" checked>
+                                <span class="ml-2 text-sm text-gray-700">Tidak Terpenuhi</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="growth2_notes" class="block text-sm font-medium text-gray-700">Catatan Mandiri (Refleksi Kinerja)</label>
+                        <textarea id="growth2_notes" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border focus:ring-blue-500 focus:border-blue-500" placeholder="Jelaskan kontribusi pemikiran atau peluang inovasi yang Anda ciptakan..."></textarea>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-gray-100">
+                        <h4 class="text-sm font-bold text-blue-800">Umpan Balik (Contoh Hasil 360 Review)</h4>
+                        <ul class="list-disc list-inside text-sm text-gray-700 mt-2 space-y-1 bg-blue-50 p-3 rounded-lg">
+                           <li>**Penilai (PPK):** "Perlu meningkatkan kontribusi ide-ide strategis dalam rapat pimpinan."</li>
+                           <li>**Rekan Kerja:** "Sangat jelas dan persuasif dalam presentasi, namun minim inisiatif peluang baru."</li>
+                        </ul>
+                   </div>
+                </div>
+
+                <!-- Bagian Pertanyaan Terbuka / Evaluasi Akhir -->
+                <div class="p-5 border border-gray-400 rounded-lg bg-yellow-50 shadow-inner">
+                    <h3 class="text-lg font-bold text-gray-700 mb-3">Evaluasi Akhir Kinerja Keseluruhan</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label for="kekuatan" class="block text-sm font-medium text-gray-700">Kekuatan (Diisi Penilai)</label>
+                            <textarea id="kekuatan" rows="2" class="mt-1 block w-full rounded-md border-yellow-300 shadow-sm p-2 bg-white" placeholder="Contoh: Sangat andal dalam menyelesaikan Core Business tepat waktu." readonly>Contoh: Sangat andal dalam menyelesaikan Core Business tepat waktu.</textarea>
+                        </div>
+                        <div>
+                            <label for="peningkatan" class="block text-sm font-medium text-gray-700">Area Peningkatan (Diisi Penilai)</label>
+                            <textarea id="peningkatan" rows="2" class="mt-1 block w-full rounded-md border-yellow-300 shadow-sm p-2 bg-white" placeholder="Contoh: Perlu meningkatkan inisiatif inovasi baru." readonly>Contoh: Perlu meningkatkan inisiatif inovasi baru.</textarea>
+                        </div>
+                        <div class="flex items-center space-x-4 pt-2">
+                             <span class="text-sm font-medium text-gray-700">Kinerja Keseluruhan:</span>
+                            <span class="text-xl font-extrabold text-green-700 p-2 bg-green-200 rounded-lg shadow-md">Tercapai</span>
+                            <span class="text-sm text-gray-500">(Diisi Penilai)</span>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            <button onclick="submitGrowth()" class="mt-8 w-full sm:w-auto px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-lg hover:bg-blue-700 transition duration-300">
+                Simpan Refleksi Pengembangan
+            </button>
+        </div>
+
+        <!-- Notifikasi -->
+        <div id="notification" class="fixed bottom-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-xl hidden transition-opacity duration-300">
+            Progress berhasil disimpan!
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab-button');
+            const contents = document.querySelectorAll('.tab-content');
+            const notification = document.getElementById('notification');
+
+            // Fungsi untuk menampilkan tab
+            const showTab = (tabId) => {
+                // Sembunyikan semua konten
+                contents.forEach(content => {
+                    content.classList.add('hidden');
+                });
+
+                // Hapus styling aktif dari semua tombol
+                tabs.forEach(tab => {
+                    tab.classList.remove('border-blue-500', 'text-blue-600', 'font-semibold');
+                    tab.classList.add('border-transparent', 'text-gray-500', 'font-medium');
+                });
+
+                // Tampilkan konten yang dipilih
+                document.getElementById('content-' + tabId).classList.remove('hidden');
+
+                // Tambahkan styling aktif ke tombol yang dipilih
+                const activeTabButton = document.getElementById('tab-' + tabId);
+                activeTabButton.classList.remove('border-transparent', 'text-gray-500', 'font-medium');
+                activeTabButton.classList.add('border-blue-500', 'text-blue-600', 'font-semibold');
+            };
+
+            // Event Listener untuk tombol tab
+            tabs.forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    const tabId = e.target.getAttribute('data-tab');
+                    showTab(tabId);
+                });
+            });
+
+            // Tampilkan tab default (Output)
+            showTab('output');
+
+            // Dummy function for saving progress
+            window.saveProgress = () => {
+                const progress1 = document.getElementById('progress1').value;
+                const review1 = document.getElementById('review1').value;
+                const approvalStatus1 = document.getElementById('approval-status1');
+
+                // Logic dummy: Jika progress 100%, status berubah
+                if (parseInt(progress1) === 100) {
+                    approvalStatus1.textContent = 'Menunggu Persetujuan Penilai (Siap Review)';
+                    approvalStatus1.classList.remove('text-yellow-600');
+                    approvalStatus1.classList.add('text-indigo-600');
+                } else {
+                    approvalStatus1.textContent = 'Menunggu Persetujuan Penilai';
+                    approvalStatus1.classList.remove('text-indigo-600');
+                    approvalStatus1.classList.add('text-yellow-600');
+                }
+
+                showNotification("Progress Output berhasil disimpan!");
+            };
+
+            // Dummy function for submitting growth reflection
+            window.submitGrowth = () => {
+                showNotification("Refleksi Pengembangan berhasil disimpan!");
+            };
+
+            // Function to show transient notification
+            function showNotification(message) {
+                notification.textContent = message;
+                notification.classList.remove('hidden');
+                notification.classList.add('opacity-100');
+
+                // Sembunyikan notifikasi setelah 3 detik
+                setTimeout(() => {
+                    notification.classList.remove('opacity-100');
+                    notification.classList.add('opacity-0');
+                    // Sembunyikan elemen setelah transisi
+                    setTimeout(() => {
+                        notification.classList.add('hidden');
+                        notification.classList.remove('opacity-0');
+                    }, 300);
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
